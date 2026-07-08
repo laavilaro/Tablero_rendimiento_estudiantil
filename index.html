@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero de Seguimiento Estudiantil · Observatorio de Mujeres de Antioquia</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__top">
+    <div>
+      <p class="app-header__eyebrow">Observatorio de Mujeres de Antioquia · Gobernación de Antioquia</p>
+      <h1 class="app-header__title">Tablero de seguimiento estudiantil</h1>
+    </div>
+    <p class="app-header__note">Asistencia, desempeño académico y motivación por estudiante y por grupo.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-view="asistencia" role="tab" aria-selected="true">Asistencia</button>
+    <button class="tab" data-view="desempeno" role="tab" aria-selected="false">Matemáticas y Lenguaje</button>
+    <button class="tab" data-view="motivacion" role="tab" aria-selected="false">Motivación</button>
+  </nav>
+</header>
+
+<main class="app-main">
+
+  <!-- ======================= ASISTENCIA ======================= -->
+  <section class="view is-active" id="view-asistencia">
+    <div class="view__heading">
+      <h2>Asistencia</h2>
+      <span class="placeholder-flag">Datos de prueba</span>
+    </div>
+
+    <div class="filters">
+      <div class="filter-field">
+        <label for="asis-doc"># Documento</label>
+        <select id="asis-doc"></select>
+      </div>
+      <div class="filter-field">
+        <label for="asis-grupo">Grupo</label>
+        <select id="asis-grupo"></select>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card__label">Estudiante</div>
+        <div class="kpi-card__value" id="asis-nombre">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">% Asistencia a la fecha</div>
+        <div class="kpi-card__value" id="asis-pct">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Riesgo de inasistencia</div>
+        <div id="asis-riesgo"></div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>Porcentaje de asistencia por área</h3>
+        <p class="chart-note">Matemáticas · Lenguaje · Socioemocional — estudiante seleccionado</p>
+        <canvas id="chart-asis-area"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Asistencia comparativa por género</h3>
+        <p class="chart-note">Promedio de % asistencia global — grupo filtrado</p>
+        <canvas id="chart-asis-genero"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= DESEMPEÑO ======================= -->
+  <section class="view" id="view-desempeno">
+    <div class="view__heading">
+      <h2>Matemáticas y Lenguaje</h2>
+    </div>
+
+    <div class="filters">
+      <div class="filter-field">
+        <label for="des-doc"># Documento</label>
+        <select id="des-doc"></select>
+      </div>
+      <div class="filter-field">
+        <label for="des-grupo">Grupo</label>
+        <select id="des-grupo"></select>
+      </div>
+      <div class="filter-field">
+        <label for="des-momento">Prueba</label>
+        <select id="des-momento"></select>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card__label">Estudiante</div>
+        <div class="kpi-card__value" id="des-nombre">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Nivel de desempeño general</div>
+        <div class="kpi-card__value" id="des-nivel">—</div>
+        <div class="kpi-card__sub" id="des-nivel-sub">Promedio de todas las competencias</div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>Nivel de acierto por competencia</h3>
+        <p class="chart-note">Lenguaje y Matemáticas — estudiante seleccionado</p>
+        <canvas id="chart-des-competencia"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Nivel de acierto por género</h3>
+        <p class="chart-note">Promedio por competencia — grupo filtrado</p>
+        <canvas id="chart-des-genero"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MOTIVACIÓN ======================= -->
+  <section class="view" id="view-motivacion">
+    <div class="view__heading">
+      <h2>Motivación</h2>
+    </div>
+
+    <div class="filters">
+      <div class="filter-field">
+        <label for="mot-doc"># Documento</label>
+        <select id="mot-doc"></select>
+      </div>
+      <div class="filter-field">
+        <label for="mot-grupo">Grupo</label>
+        <select id="mot-grupo"></select>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-card__label">Carrera de aspiración</div>
+        <div class="kpi-card__value" id="mot-carrera" style="font-size:18px;">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Nivel total de motivación</div>
+        <div class="kpi-card__value" id="mot-nivel">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card__label">Riesgo motivacional</div>
+        <div id="mot-riesgo"></div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>Interés por área — todo el grupo</h3>
+        <p class="chart-note">Número de estudiantes por área de interés</p>
+        <canvas id="chart-mot-area"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Nivel por competencia socioemocional</h3>
+        <p class="chart-note">Promedio %, se ajusta con los filtros de documento y grupo</p>
+        <canvas id="chart-mot-competencia"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  Observatorio de Mujeres de Antioquia — Tablero de seguimiento estudiantil. Datos de asistencia y de grupo actualmente son de prueba.
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
